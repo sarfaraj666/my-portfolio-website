@@ -23,7 +23,7 @@ http.createServer((req, res) => {
     return;
   }
 
-  const file = path.resolve(root, `.${pathname}`);
+  const requestPath = pathname === '/' ? '/index.html' : pathname;`n  const file = path.resolve(root, `.${requestPath}`);
   if (!file.startsWith(`${root}${path.sep}`)) {
     res.writeHead(403).end('Forbidden');
     return;
