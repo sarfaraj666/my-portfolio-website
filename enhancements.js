@@ -1,7 +1,6 @@
 const dock=document.querySelector('.section-dock');
-const progress=document.querySelector('.scroll-progress');
 let scrollFrame=0;
-function updateScrollUI(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?Math.min(1,Math.max(0,scrollY/max)):0})`;dock.classList.toggle('is-shown',scrollY>innerHeight*.65);}
+function updateScrollUI(){scrollFrame=0;dock.classList.toggle('is-shown',scrollY>innerHeight*.65);}
 window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollUI);},{passive:true});window.addEventListener('resize',updateScrollUI,{passive:true});updateScrollUI();
 const dockLinks=[...dock.querySelectorAll('a')];
 if('IntersectionObserver'in window){const sectionObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){dockLinks.forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-15% 0px -55% 0px',threshold:0});document.querySelectorAll('#about,#work,#process,#contact').forEach(section=>sectionObserver.observe(section));}
