@@ -35,15 +35,12 @@ if(nameLayer&&nameCopies.length===2){
   if(!alreadyShown){
     document.body.classList.add('is-loading');
     const word=loader.querySelector('[data-loader-word]');
-    const progress=loader.querySelector('[data-loader-progress]');
-    const percent=loader.querySelector('[data-loader-percent]');
     const greetings=['Hello','Namaste','Bonjour','Ciao','Let’s begin'];
     const duration=1450,start=performance.now();let previous=-1;
     function runLoader(now){
       const amount=Math.min(1,(now-start)/duration);
       const current=Math.min(greetings.length-1,Math.floor(amount*greetings.length));
       if(current!==previous){word.textContent=greetings[current];word.classList.remove('is-changing');void word.offsetWidth;word.classList.add('is-changing');previous=current;}
-      progress.style.transform=`scaleX(${amount})`;percent.textContent=String(Math.round(amount*100)).padStart(2,'0');
       if(amount<1)requestAnimationFrame(runLoader);
       else{try{sessionStorage.setItem('sarfaraj-portfolio-loader','shown');}catch{}document.body.classList.remove('is-loading');document.documentElement.classList.add('site-ready');window.setTimeout(()=>loader.remove(),900);}
     }
