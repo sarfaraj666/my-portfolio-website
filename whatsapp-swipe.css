@@ -1,0 +1,34 @@
+.has-footer-reveal .contact-rule.whatsapp-swipe{position:relative;height:clamp(150px,10vw,190px);background:none;--swipe-progress:0}
+.whatsapp-swipe:before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#ffffff30}
+.whatsapp-swipe:after{content:'WhatsApp';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:14px;letter-spacing:.04em;color:#a6a9af;pointer-events:none}
+.has-footer-reveal .whatsapp-swipe .contact-button{position:absolute;left:0;right:auto;top:50%;width:clamp(150px,10vw,190px);height:clamp(150px,10vw,190px);translate:var(--magnet-x,0px) calc(-50% + var(--magnet-y,0px));margin:0;z-index:2;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .55s cubic-bezier(.22,1,.36,1),background .3s;box-shadow:none}
+.has-footer-reveal .whatsapp-swipe.is-dragging .contact-button{cursor:grabbing;transition:background .3s;will-change:transform}
+.has-footer-reveal .whatsapp-swipe.is-complete .contact-button{background:#128c7e}
+.whatsapp-swipe-instructions{font-size:16px;line-height:1.7;color:#b9bbc1;margin:8px 0 4px;max-width:560px}
+.whatsapp-direct{display:inline-block;color:white;font-size:14px;text-decoration:underline;text-underline-offset:5px;padding:5px 0}
+.whatsapp-swipe-status{color:#8be1bb;font-size:14px;line-height:1.6;margin:8px 0;min-height:22px}
+.has-footer-reveal .contact-links{margin-top:14px}
+@media(max-width:800px){.has-footer-reveal .contact-rule.whatsapp-swipe{height:150px}.has-footer-reveal .whatsapp-swipe .contact-button{width:118px;height:118px}.whatsapp-swipe-instructions{font-size:14px}.whatsapp-swipe:after{font-size:12px}.has-footer-reveal .contact-links{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.has-footer-reveal .whatsapp-swipe .contact-button{transition:none}}
+.has-footer-reveal .email-button{min-height:76px;padding:24px 34px;font-size:17px}.has-footer-reveal .phone-button{display:inline-flex;align-items:center;justify-content:center}@media(max-width:800px){.has-footer-reveal .email-button{min-height:64px;padding:20px 24px;font-size:15px}}
+.has-footer-reveal .whatsapp-swipe .contact-button{animation:swipe-pulse 2.8s ease-in-out infinite;will-change:transform,box-shadow}
+.has-footer-reveal .whatsapp-swipe .contact-button:hover{animation-play-state:paused;transform:scale(1.045)}
+.has-footer-reveal .whatsapp-swipe.is-dragging .contact-button{animation:none;transition:background .3s,box-shadow .3s}
+@keyframes swipe-pulse{0%,100%{box-shadow:0 0 0 0 #455ce900;filter:brightness(1)}50%{box-shadow:0 0 0 12px #455ce91a;filter:brightness(1.06)}}
+@media(prefers-reduced-motion:reduce){.has-footer-reveal .whatsapp-swipe .contact-button{animation:none}}
+.has-footer-reveal .whatsapp-swipe .contact-button{isolation:isolate;box-shadow:0 12px 34px #455ce944;transition:transform .55s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .4s}
+.has-footer-reveal .whatsapp-swipe .contact-button:before,.has-footer-reveal .whatsapp-swipe .contact-button:after{content:'';position:absolute;inset:-7px;border:1px solid #6377ff80;border-radius:50%;z-index:-1;pointer-events:none;animation:swipe-ripple 3.2s ease-out infinite}
+.has-footer-reveal .whatsapp-swipe .contact-button:after{animation-delay:1.6s}
+.has-footer-reveal .whatsapp-swipe .contact-button:hover{box-shadow:0 16px 48px #455ce977;transform:scale(1.05)}
+.has-footer-reveal .whatsapp-swipe.is-dragging .contact-button,.has-footer-reveal .whatsapp-swipe.is-complete .contact-button{animation:none;box-shadow:0 12px 34px #455ce944}
+.has-footer-reveal .whatsapp-swipe.is-dragging .contact-button:before,.has-footer-reveal .whatsapp-swipe.is-dragging .contact-button:after,.has-footer-reveal .whatsapp-swipe.is-complete .contact-button:before,.has-footer-reveal .whatsapp-swipe.is-complete .contact-button:after{animation-play-state:paused}
+@keyframes swipe-ripple{0%{transform:scale(.96);opacity:.75}80%,100%{transform:scale(1.22);opacity:0}}
+@media(prefers-reduced-motion:reduce){.has-footer-reveal .whatsapp-swipe .contact-button:before,.has-footer-reveal .whatsapp-swipe .contact-button:after{animation:none;display:none}}.has-footer-reveal .whatsapp-swipe .contact-button{width:clamp(170px,12vw,230px);height:clamp(170px,12vw,230px)}
+@media(max-width:800px){.has-footer-reveal .whatsapp-swipe .contact-button{width:118px;height:118px}}
+.contact-cue{position:absolute;right:0;top:calc(50% - 205px);font-size:30px;line-height:1;color:#f5f5f5;pointer-events:none;animation:cue-float 2.5s ease-in-out infinite}
+@keyframes cue-float{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-6px,5px) rotate(-8deg)}}
+.has-footer-reveal .whatsapp-swipe .contact-button{transition:translate .45s cubic-bezier(.22,1,.36,1),scale .35s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .4s}
+.has-footer-reveal .whatsapp-swipe:hover .contact-button{scale:1.05}
+.has-footer-reveal .whatsapp-swipe.is-dragging .contact-button{scale:1;transition:background .25s,box-shadow .25s}
+@media(max-width:800px){.contact-cue{display:none}}
+@media(prefers-reduced-motion:reduce){.contact-cue{animation:none}.has-footer-reveal .whatsapp-swipe .contact-button{transition:none}}
