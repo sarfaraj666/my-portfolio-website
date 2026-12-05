@@ -12,7 +12,7 @@ This is a static site. It does not need `npm install` or a build step.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with the VS Code Live Server extension for the best local preview.
+Run `node serve.cjs`, then open [http://localhost:4173](http://localhost:4173). Stop the local server with Ctrl+C in its terminal.
 
 ## Project files
 
